@@ -112,7 +112,7 @@ export default function Home() {
           <div ref={scrollRef} />
         </main>
 
-        <footer className="sticky bottom-0 border-t border-zinc-200 bg-zinc-50 py-4 dark:border-zinc-800 dark:bg-black">
+        <footer className="sticky bottom-0 border-t border-zinc-200 bg-zinc-50 py-4 [padding-bottom:calc(env(safe-area-inset-bottom)+1rem)] dark:border-zinc-800 dark:bg-black">
           <div className="flex items-end gap-2">
             <textarea
               value={input}
@@ -120,7 +120,8 @@ export default function Home() {
               onKeyDown={handleKeyDown}
               placeholder="메시지를 입력하세요 (Shift+Enter로 줄바꿈)"
               rows={1}
-              className="flex-1 resize-none rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-900 outline-none focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              // text-base(16px) 고정: 14px 미만이면 iOS Safari가 포커스 시 자동으로 화면을 확대함
+              className="flex-1 resize-none rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-base text-zinc-900 outline-none focus:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
             />
             <button
               onClick={sendMessage}
